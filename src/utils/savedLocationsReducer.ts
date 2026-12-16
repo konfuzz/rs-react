@@ -19,6 +19,7 @@ export function savedLocationsReducer(
         return updateLocationById(state, action.payload.id, (item) => ({
           ...item,
           units: action.payload.units,
+          weather: action.payload.weather,
           status: 'idle',
           error: undefined,
         }));
