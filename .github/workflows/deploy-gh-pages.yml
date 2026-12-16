@@ -1,0 +1,45 @@
+name: Deploy to gh-pages
+
+on:
+  push:
+    branches:
+      - functional-components_konfuzz
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Checks
+        run: |
+          pnpm verify:harness
+          pnpm lint
+          pnpm format
+          pnpm coverage
+
+      - name: Build
+        run: pnpm build --base="/${{ github.event.repository.name }}/functional-components/"
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          destination_dir: functional-components
