@@ -18,8 +18,8 @@ interface WeatherCurrent {
   weather_code: number;
 }
 
-interface Location {
-  id: number;
+export interface Location {
+  id: string;
   name: string;
   country?: string;
   admin1?: string;
@@ -51,22 +51,7 @@ export async function getForecast(
     if (!geoJson.results) return { data: [], ok: true };
     const locations = geoJson.results;
 
-    const temperatureUnits = getTemperatureUnits(units);
-
-    const params = new URLSearchParams({
-      latitude: locations.map((r) => r.latitude).join(','),
-      longitude: locations.map((r) => r.longitude).join(','),
-      current: 'temperature_2m,weather_code',
-      temperature_unit: temperatureUnits,
-    }).toString();
-
-    const weatherData = await fetch(WEATHER_API + params, { signal: abortController.signal });
-    if (!weatherData.ok) throw new Error('Error fetching weather data');
-    const weatherJson = (await weatherData.json()) as Weather | Weather[];
-
-    const result = Array.isArray(weatherJson)
-      ? weatherJson.map((item, i) => mapForecast(locations[i], item.current, units))
-      : [mapForecast(locations[0], weatherJson.current, units)];
+    const result = await getWeather(locations, units, abortController);
 
     return { data: result, ok: true };
   } catch (error) {
@@ -78,6 +63,31 @@ export async function getForecast(
     }
     return { ok: false, error: message };
   }
+}
+
+export async function getWeather(
+  locations: Location[],
+  units: Units,
+  abortController: AbortController,
+): Promise<Forecast[]> {
+  const temperatureUnits = getTemperatureUnits(units);
+
+  const params = new URLSearchParams({
+    latitude: locations.map((r) => r.latitude).join(','),
+    longitude: locations.map((r) => r.longitude).join(','),
+    current: 'temperature_2m,weather_code',
+    temperature_unit: temperatureUnits,
+  }).toString();
+
+  const weatherData = await fetch(WEATHER_API + params, { signal: abortController.signal });
+  if (!weatherData.ok) throw new Error('Error fetching weather data');
+  const weatherJson = (await weatherData.json()) as Weather | Weather[];
+
+  const result = Array.isArray(weatherJson)
+    ? weatherJson.map((item, i) => mapForecast(locations[i], item.current, units))
+    : [mapForecast(locations[0], weatherJson.current, units)];
+
+  return result;
 }
 
 function mapForecast(geoItem: Location, forecastCurrent: WeatherCurrent, units: Units): Forecast {

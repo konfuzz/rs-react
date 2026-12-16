@@ -1,7 +1,7 @@
 export type Units = 'metric' | 'imperial';
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
-interface WeatherSnapshot {
+export interface WeatherSnapshot {
   tempC: number;
   code: number;
   fetchedAt: number;

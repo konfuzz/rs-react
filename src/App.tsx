@@ -6,10 +6,17 @@ import { savedLocationsReducer } from './utils/savedLocationsReducer';
 import type { Forecast } from './utils/fetchData';
 import './styles.css';
 import './weather-icons.css';
-import { useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import type { SavedLocation } from './types';
 
 export function App() {
-  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>('rs-weather', []);
+  const [locations, dispatch] = useReducer(savedLocationsReducer, savedLocations);
+
+  useEffect(() => {
+    setSavedLocations(locations);
+  }, [locations]);
 
   const onAdd = (payload: Forecast) => {
     dispatch({ type: 'ADD_LOCATION', payload });
