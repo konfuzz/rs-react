@@ -26,9 +26,11 @@ export function App() {
     <main>
       <h1>Weather Dashboard</h1>
       <ErrorBoundary>
-        <Search onAdd={onAdd} />
+        <div className="container">
+          <Search onAdd={onAdd} />
+          <SavedResults locations={locations} dispatch={dispatch} />
+        </div>
         <TestErrorButton />
-        <SavedResults locations={locations} dispatch={dispatch} />
       </ErrorBoundary>
     </main>
   );

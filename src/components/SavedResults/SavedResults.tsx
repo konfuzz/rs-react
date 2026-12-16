@@ -9,11 +9,15 @@ interface SavedResultsProps {
 export function SavedResults({ locations, dispatch }: SavedResultsProps) {
   return (
     <div className="saved-results">
-      {locations.map((l) => (
-        <div key={l.id} className="location-card">
-          <SavedWeatherCard location={l} dispatch={dispatch} />
-        </div>
-      ))}
+      {locations.length > 0 ? (
+        locations.map((l) => (
+          <div key={l.id} className="location-card">
+            <SavedWeatherCard location={l} dispatch={dispatch} />
+          </div>
+        ))
+      ) : (
+        <h2>Nothing saved yet</h2>
+      )}
     </div>
   );
 }
