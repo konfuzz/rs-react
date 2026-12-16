@@ -1,10 +1,7 @@
 import type { Forecast } from '../../utils/fetchData';
 
-export function WeatherCard({
-  data: { weather, name, country, admin, units },
-}: {
-  data: Forecast;
-}) {
+export function WeatherCard({ data, onAdd }: { data: Forecast; onAdd: (data: Forecast) => void }) {
+  const { weather, name, country, admin, units } = data;
   const temperatureUnits = units === 'metric' ? '°C' : '°F';
   return (
     <div className="search-card">
@@ -15,7 +12,9 @@ export function WeatherCard({
       <p>
         {name}, {country} ({admin})
       </p>
-      <button type="button">+</button>
+      <button type="button" onClick={() => onAdd(data)}>
+        +
+      </button>
     </div>
   );
 }

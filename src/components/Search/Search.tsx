@@ -9,7 +9,7 @@ interface SearchState {
   units: Units;
 }
 
-export function Search() {
+export function Search({ onAdd }: { onAdd: (payload: Forecast) => void }) {
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState<SearchState>({ query: '', units: 'metric' });
   const [searchResults, setSearchResults] = useState<Forecast[]>([]);
@@ -21,7 +21,6 @@ export function Search() {
   const onSearch = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!query.trim()) return;
-    console.log('piupiu');
     setIsLoading(true);
     setIsVisible(true);
     setSearch({ query, units });
@@ -70,6 +69,7 @@ export function Search() {
         searchResults={searchResults}
         isLoading={isLoading}
         isVisible={isVisible}
+        onAdd={onAdd}
       />
     </section>
   );
