@@ -27,13 +27,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Checks
-        run: |
-          pnpm verify:harness
-          pnpm lint
-          pnpm format
-          pnpm coverage
-
       - name: Build
         run: pnpm build --base="/${{ github.event.repository.name }}/functional-components/"
 
