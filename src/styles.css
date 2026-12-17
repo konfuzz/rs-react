@@ -1,0 +1,124 @@
+/* RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  min-height: 100svh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* BASE */
+
+main {
+  margin: 0 auto;
+  width: 998px;
+}
+
+h1 {
+  text-align: center;
+  margin-block: 2rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  display: flex;
+  gap: 1rem;
+}
+
+.search-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  form {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.search-card {
+  border: 1px slategray solid;
+  padding: 1rem;
+  border-radius: 0.25rem;
+}
+
+.saved-results {
+  background-color: slategrey;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 1rem;
+}
+
+.location-card {
+  background-color: white;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  flex: 1 0 40%;
+}
