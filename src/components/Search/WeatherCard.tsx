@@ -13,7 +13,7 @@ export function WeatherCard({ data, onAdd }: { data: Forecast; onAdd: (data: For
         {name}, {country} ({admin})
       </p>
       <button type="button" onClick={() => onAdd(data)}>
-        +
+        + Add
       </button>
     </div>
   );
