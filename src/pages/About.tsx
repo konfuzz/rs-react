@@ -1,3 +1,12 @@
+import { Navbar } from '../components/Navbar/Navbar';
+
 export function About() {
-  return <h1>About</h1>;
+  return (
+    <>
+      <Navbar />
+      <main>
+        <h1>About</h1>
+      </main>
+    </>
+  );
 }
