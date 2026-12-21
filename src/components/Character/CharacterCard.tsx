@@ -12,7 +12,7 @@ export function CharacterCard({ character, children }: CharacterCardProps) {
 
   return (
     <div className="character-card" style={{ anchorName: `--trigger${character.id}` }}>
-      <img src={character.image} alt="" />
+      <img src={character.image} alt={character.name} />
       <h3>{character.name}</h3>
       {children}
       <NavLink to={{ pathname: `/${character.id}`, search }}>Show</NavLink>
