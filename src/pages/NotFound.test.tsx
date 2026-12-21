@@ -1,5 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { MemoryRouter } from 'react-router';
 import { NotFound } from './NotFound';
 
 describe('NotFound', () => {
@@ -8,7 +9,11 @@ describe('NotFound', () => {
   });
 
   it('renders not found message', () => {
-    render(<NotFound />);
+    render(
+      <MemoryRouter>
+        <NotFound />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
     expect(screen.getByText(/The link might be broken/)).toBeInTheDocument();
@@ -17,7 +22,11 @@ describe('NotFound', () => {
   it('navigates back when Back button is clicked', () => {
     const back = vi.spyOn(window.history, 'back');
 
-    render(<NotFound />);
+    render(
+      <MemoryRouter>
+        <NotFound />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 

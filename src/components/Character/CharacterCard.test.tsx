@@ -13,9 +13,7 @@ const character = {
 function renderCard(search = '') {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
-      <CharacterCard character={character}>
-        <button>Extra</button>
-      </CharacterCard>
+      <CharacterCard character={character} />
     </MemoryRouter>,
   );
 }
@@ -28,18 +26,12 @@ describe('CharacterCard', () => {
     expect(screen.getByRole('img')).toHaveAttribute('src', character.image);
   });
 
-  it('renders children', () => {
-    renderCard();
-
-    expect(screen.getByRole('button', { name: 'Extra' })).toBeInTheDocument();
-  });
-
   it('renders Show link with character id and current search params', () => {
-    renderCard('?page=2&name=Rick');
+    renderCard('?page=2&search=Rick');
 
     expect(screen.getByRole('link', { name: 'Show' })).toHaveAttribute(
       'href',
-      '/1?page=2&name=Rick',
+      '/1?page=2&search=Rick',
     );
   });
 });
