@@ -1,5 +1,5 @@
-import { isCharactersResponse } from '../types/guards';
-import type { CharactersResponse } from '../types/types';
+import { isCharacter, isCharactersResponse } from '../types/guards';
+import type { Character, CharactersResponse } from '../types/types';
 
 const API_URL = 'https://rickandmortyapi.com/api/';
 
@@ -36,5 +36,22 @@ export async function getChars(
       return null;
     }
     return { ok: false, error: 'Failed to fetch characters' };
+  }
+}
+
+export async function getCharacter(id: number, signal: AbortSignal): Promise<Character | null> {
+  try {
+    const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`, { signal });
+
+    if (!response.ok) return null;
+
+    const data: unknown = await response.json();
+
+    if (!isCharacter(data)) return null;
+
+    return data;
+  } catch {
+    if (signal.aborted) return null;
+    throw new Error('Failed to fetch character');
   }
 }

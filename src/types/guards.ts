@@ -42,7 +42,7 @@ function isApiInfo(data: unknown): data is ApiInfo {
   );
 }
 
-function isCharacter(data: unknown): data is Character {
+export function isCharacter(data: unknown): data is Character {
   if (!isRecord(data)) return false;
   return (
     typeof data.id === 'number' &&

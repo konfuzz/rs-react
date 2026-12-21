@@ -20,6 +20,7 @@ export function App() {
           <Route path=":id" element={<Character />} />
         </Route>
         <Route path="about" element={<About />} />
+        <Route path="not-found" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

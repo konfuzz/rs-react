@@ -4,17 +4,15 @@ import './styles.css';
 
 interface CharacterCardProps {
   character: Character;
-  children: React.ReactNode;
 }
 
-export function CharacterCard({ character, children }: CharacterCardProps) {
+export function CharacterCard({ character }: CharacterCardProps) {
   const { search } = useLocation();
 
   return (
     <div className="character-card" style={{ anchorName: `--trigger${character.id}` }}>
       <img src={character.image} alt={character.name} />
       <h3>{character.name}</h3>
-      {children}
       <NavLink to={{ pathname: `/${character.id}`, search }}>Show</NavLink>
     </div>
   );

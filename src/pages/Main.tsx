@@ -1,4 +1,4 @@
-import { Outlet, useParams, useSearchParams, useNavigate } from 'react-router';
+import { Outlet, useSearchParams, useNavigate } from 'react-router';
 import { Navbar } from '../components/Navbar/Navbar';
 import { getChars, type CharactersResult } from '../api/fetch';
 import { useEffect, useState } from 'react';
@@ -19,7 +19,6 @@ export function Main() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { id } = useParams();
   const rawPage = searchParams.get('page');
   const page = rawPage ? Math.max(1, Math.trunc(Number(rawPage)) || 1) : 1;
   const query = (searchParams.get('search') ?? '').trim();
@@ -83,16 +82,7 @@ export function Main() {
     if (data.data.results.length === 0) {
       return <h2>Nothing found</h2>;
     }
-    return data.data.results.map((char) => (
-      <CharacterCard key={char.id} character={char}>
-        {char.id === Number(id) && (
-          <>
-            <Outlet context={char} />
-            <button onClick={handleClose}>Close</button>
-          </>
-        )}
-      </CharacterCard>
-    ));
+    return data.data.results.map((char) => <CharacterCard key={char.id} character={char} />);
   };
 
   return (
@@ -101,6 +91,7 @@ export function Main() {
       <main>
         <h1>Characters</h1>
         <SearchSection query={searchParams.get('search') || ''} searchHandler={handleSearch} />
+        <Outlet context={{ handleClose }} />
         <div className="cards">{renderCardsContent()}</div>
       </main>
       {!isLoading && data.ok && data.data.results.length > 0 && (
