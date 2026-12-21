@@ -1,4 +1,4 @@
-import { Outlet, useSearchParams, useNavigate } from 'react-router';
+import { Outlet, useSearchParams, useNavigate, useLocation } from 'react-router';
 import { Navbar } from '../components/Navbar/Navbar';
 import { getChars, type CharactersResult } from '../api/fetch';
 import { useEffect, useState } from 'react';
@@ -40,18 +40,20 @@ export function Main() {
     return () => controller.abort();
   }, [page, query]);
 
+  const location = useLocation();
+
   useEffect(() => {
-    if (!searchParams.has('page')) {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          next.set('page', '1');
-          return next;
-        },
-        { replace: true },
-      );
-    }
-  }, [searchParams, setSearchParams]);
+    if (location.pathname !== '/' || searchParams.has('page')) return;
+
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('page', '1');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [location.pathname, searchParams, setSearchParams]);
 
   const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();

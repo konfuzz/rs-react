@@ -4,6 +4,21 @@ import { rick, morty, charactersResponse } from './fixtures';
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/character**', async (route) => {
     const url = new URL(route.request().url());
+    const path = url.pathname;
+    const id = path.split('/').filter(Boolean).at(-1);
+
+    if (id && /^\d+$/.test(id)) {
+      const character = [rick, morty].find((item) => item.id === Number(id));
+
+      await route.fulfill({
+        status: character ? 200 : 404,
+        contentType: 'application/json',
+        body: JSON.stringify(character ?? { error: 'Character not found' }),
+      });
+
+      return;
+    }
+
     const pageNumber = Number(url.searchParams.get('page') || 1);
     const query = url.searchParams.get('name') || '';
 
@@ -65,7 +80,9 @@ test('searches for characters', async ({ page }) => {
 test('shows 404 page for unknown routes', async ({ page }) => {
   await page.goto('/this-route-does-not-exist');
 
-  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Page not found' }),
+  ).toBeVisible();
 
   await expect(page.getByRole('button', { name: 'Back' })).toBeVisible();
 });
