@@ -80,9 +80,7 @@ test('searches for characters', async ({ page }) => {
 test('shows 404 page for unknown routes', async ({ page }) => {
   await page.goto('/this-route-does-not-exist');
 
-  await expect(
-    page.getByRole('heading', { name: 'Page not found' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 
   await expect(page.getByRole('button', { name: 'Back' })).toBeVisible();
 });
