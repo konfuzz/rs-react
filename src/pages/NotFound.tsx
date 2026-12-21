@@ -1,3 +1,12 @@
 export function NotFound() {
-  return <h1>404</h1>;
+  return (
+    <>
+      <h1>Page not found</h1>
+      <p>
+        The link might be broken, or the page may have moved. Check the URL or head back to where
+        you started.
+      </p>
+      <button onClick={() => window.history.back()}>Back</button>
+    </>
+  );
 }
