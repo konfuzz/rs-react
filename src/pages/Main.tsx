@@ -41,6 +41,19 @@ export function Main() {
     return () => controller.abort();
   }, [page, query]);
 
+  useEffect(() => {
+    if (!searchParams.has('page')) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('page', '1');
+          return next;
+        },
+        { replace: true },
+      );
+    }
+  }, [searchParams, setSearchParams]);
+
   const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
